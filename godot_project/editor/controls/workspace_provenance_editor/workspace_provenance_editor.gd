@@ -5,6 +5,7 @@ signal remove_confirmed(record: ProvenanceRecord)
 enum Columns {
 	Title,
 	Creator,
+	Collaborators,
 	Date,
 	Description,
 	Keywords,
@@ -22,11 +23,13 @@ const DATE_CHARACTER_COUNT: int = 10
 func _ready() -> void:
 	_provenance_tree.set_column_title(Columns.Title, tr("Title"))
 	_provenance_tree.set_column_title(Columns.Creator, tr("Creator"))
+	_provenance_tree.set_column_title(Columns.Collaborators, tr("Collaborators"))
 	_provenance_tree.set_column_title(Columns.Date, tr("Date"))
 	_provenance_tree.set_column_title(Columns.Description, tr("Description"))
 	_provenance_tree.set_column_title(Columns.Keywords, tr("Keywords"))
 	_provenance_tree.set_column_expand(Columns.Date, false)
 	_provenance_tree.set_column_custom_minimum_width(Columns.Date, 90)
+	_provenance_tree.set_column_custom_minimum_width(Columns.Title, 90)
 	_provenance_tree.set_column_expand_ratio(Columns.Title, 2)
 	_provenance_tree.set_column_expand_ratio(Columns.Description, 2)
 	_provenance_tree.clear()
@@ -48,6 +51,9 @@ func _add_records(out_parent: TreeItem, in_records: Array[ProvenanceRecord]) -> 
 		item.set_text(Columns.Title, record.project_name)
 		item.set_text(Columns.Creator, record.creator)
 		item.set_tooltip_text(Columns.Creator, record.organization)
+		var collaborators_text: String = ", ".join(record.collaborators)
+		item.set_text(Columns.Collaborators, collaborators_text)
+		item.set_tooltip_text(Columns.Collaborators, collaborators_text)
 		item.set_text(Columns.Date, record.upload_date.left(DATE_CHARACTER_COUNT))
 		item.set_text(Columns.Description, record.description.get_slice("\n", 0))
 		item.set_tooltip_text(Columns.Description, record.description)
