@@ -322,6 +322,7 @@ theme_type_variation = &"TooltipLabel"
 bbcode_enabled = true
 text = "[url]nanoforge[/url]"
 fit_content = true
+autowrap_mode = 0
 
 [node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
