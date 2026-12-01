@@ -1000,6 +1000,10 @@ static func _import_msep_workspace(out_workspace_context: WorkspaceContext, path
 
 static func _add_imported_provenance(out_workspace: Workspace, in_imported_workspace: Workspace,
 		out_record: ProvenanceRecord) -> void:
+	var is_version_already_recorded: bool = out_workspace.is_top_level_provenance_equal(
+			out_record.version_uuid)
+	if is_version_already_recorded:
+		return
 	out_record.set_image_from_png(in_imported_workspace.get_thumbnail_png())
 	out_record.children.assign(in_imported_workspace.get_provenance())
 	out_workspace.add_provenance(out_record)
