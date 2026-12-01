@@ -38,6 +38,11 @@ func fetch(in_version_uuid: String) -> ProvenanceRecord:
 	)
 	if not error.is_empty():
 		return null
+	var collaborators_body: Dictionary = await _get_body(
+		_msep_online.get_namespace_project_collaborators(project_namespace, project_name)
+	)
+	if not error.is_empty():
+		return null
 	var organization: String = await _get_organization(creator_username)
 	if not error.is_empty():
 		return null
@@ -48,6 +53,7 @@ func fetch(in_version_uuid: String) -> ProvenanceRecord:
 	record.project_namespace = project_namespace
 	record.creator = creator_username
 	record.organization = organization
+	record.collaborators = _format_collaborators(collaborators_body.get("collaborators", []))
 	record.description = project_body.get("description", "")
 	record.keywords = PackedStringArray(tags_body.get("tags", []))
 	record.upload_date = version_body.get("created_at", "")
@@ -79,3 +85,15 @@ func _get_organization(in_username: String) -> String:
 	var organization: String = ", ".join(affiliations)
 	_organization_by_username[in_username] = organization
 	return organization
+
+
+func _format_collaborators(in_collaborators: Array) -> PackedStringArray:
+	var formatted_collaborators: PackedStringArray = []
+	for collaborator: Dictionary in in_collaborators:
+		var name: String = str(collaborator.get("name", ""))
+		var email: String = str(collaborator.get("email", ""))
+		var collaborator_line: String = name #COLLABORATOR_NAME <collaborator@email>
+		if not email.is_empty():
+			collaborator_line += " <%s>" % email
+		formatted_collaborators.append(collaborator_line)
+	return formatted_collaborators
