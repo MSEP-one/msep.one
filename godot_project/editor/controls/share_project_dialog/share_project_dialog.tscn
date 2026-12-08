@@ -144,9 +144,10 @@ theme_type_variation = &"SubcategoryPanel"
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/VBoxContainer2/PanelContainer5"]
 layout_mode = 2
 
-[node name="Label5" type="Label" parent="ScrollContainer/VBoxContainer2/PanelContainer5/VBoxContainer"]
+[node name="VersionDescriptionLabel" type="Label" parent="ScrollContainer/VBoxContainer2/PanelContainer5/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Describe changes"
+text = "Notes"
 
 [node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/VBoxContainer2/PanelContainer5/VBoxContainer"]
 layout_mode = 2
