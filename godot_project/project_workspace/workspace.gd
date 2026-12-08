@@ -209,6 +209,13 @@ func get_provenance() -> Array[ProvenanceRecord]:
 	return provenance
 
 
+func is_top_level_provenance_equal(in_version_uuid: String) -> bool:
+	for record: ProvenanceRecord in provenance:
+		if record.version_uuid == in_version_uuid:
+			return true
+	return false
+
+
 func add_provenance(in_record: ProvenanceRecord) -> void:
 	provenance.push_back(in_record)
 	provenance_changed.emit()
