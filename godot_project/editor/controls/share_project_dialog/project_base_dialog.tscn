@@ -9,9 +9,8 @@
 [node name="ProjectDialog" type="ConfirmationDialog"]
 title = "Project"
 position = Vector2i(0, 36)
-size = Vector2i(898, 580)
+size = Vector2i(898, 590)
 visible = true
-max_size = Vector2i(32768, 580)
 dialog_hide_on_ok = false
 dialog_close_on_escape = false
 script = ExtResource("1_cxcci")
@@ -20,7 +19,7 @@ script = ExtResource("1_cxcci")
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 888.0
-offset_bottom = 533.0
+offset_bottom = 543.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
@@ -206,6 +205,7 @@ layout_mode = 2
 
 [node name="RetractedInfoLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VersionsContainer/PanelContainer/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 bbcode_enabled = true
 text = "[center][shake start=4 length=14 freq=0.5 sat=0.8 val=0.8 connected=1]ℹ[/shake] This version has been retracted[/center]"
@@ -225,10 +225,10 @@ theme_type_variation = &"SubcategoryPanel"
 
 [node name="VersionDescriptionTextEdit" type="TextEdit" parent="VBoxContainer/HBoxContainer/VersionsContainer/PanelContainer/VBoxContainer/PanelContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 placeholder_text = "Describe changes in this version..."
 wrap_mode = 1
-scroll_fit_content_height = true
 
 [node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/VersionsContainer/PanelContainer/VBoxContainer"]
 layout_mode = 2
