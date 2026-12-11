@@ -115,7 +115,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 theme_type_variation = &"CrystalButton"
-text = "Share this project…"
+text = "Share Current Project"
 
 [node name="DownloadProgressBar" type="ProgressBar" parent="VBoxContainer"]
 unique_name_in_owner = true

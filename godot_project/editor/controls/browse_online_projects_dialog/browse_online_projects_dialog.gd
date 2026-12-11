@@ -65,9 +65,9 @@ func open_my_projects() -> void:
 
 
 func _on_about_to_popup() -> void:
-	_share_button.visible = MolecularEditorContext.msep_online.is_authenticated()
 	var is_my_projects_request: bool = _my_projects_requested
 	_my_projects_requested = false
+	_share_button.visible = is_my_projects_request and MolecularEditorContext.msep_online.is_authenticated()
 	_search_container.visible = not is_my_projects_request
 	_tags_container.visible = not is_my_projects_request
 	if is_my_projects_request:
