@@ -80,7 +80,7 @@ The export templates will be on the `templates/` folder, at the root of the repo
 
 ### Requirements:
 
-- [The requirements for building godot itself for the particular OS](https://docs.godotengine.org/en/stable/contributing/development/compiling)
+- [The requirements for building godot itself for the particular OS](https://docs.godotengine.org/en/stable/engine_details/development/compiling)
 
 #### Windows:
 
@@ -89,7 +89,7 @@ The export templates will be on the `templates/` folder, at the root of the repo
 > MSVC is **NOT** supported
 
 - [MSYS2](https://www.msys2.org/wiki/MSYS2-installation/): Be sure to use the MINGW64 Environment, the steps will assume using that.
-- The usual dependencies to [build godot for windows with mingw under msys2](https://docs.godotengine.org/en/stable/contributing/development/compiling/compiling_for_windows.html#compiling-for-windows)
+- The usual dependencies to [build godot for windows with mingw under msys2](https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_windows.html#compiling-for-windows)
 - mingw-w64-x86_64-libtool
 - mingw-w64-x86_64-cmake
 - mingw-w64-x86_64-autotools
