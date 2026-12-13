@@ -93,34 +93,63 @@ func _on_erase_tag(in_tag_name: String) -> void:
 	_tags_changed = true
 
 
+func _set_tag_input_enabled(in_enabled: bool) -> void:
+	_new_tag_line_edit.editable = in_enabled
+	_add_tag_button.disabled = not in_enabled
+
+
 func _on_add_collaborator_button_pressed() -> void:
-	var collaborator_name: String = _collaborator_name_line_edit.text
-	var collaborator_email: String = _collaborator_email_line_edit.text
-	var email_regex := RegEx.new()
-	email_regex.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
-	if collaborator_name.is_empty():
-		return
-	var result: RegExMatch = email_regex.search(collaborator_email)
-	var is_perfect_match: bool =  result.strings.size() == 1 and result.strings[0] == collaborator_email
-	if not collaborator_email.is_empty() and not is_perfect_match:
+	_add_pending_collaborator()
+
+
+## Adds the collaborator typed into the name and email fields and clears them.
+## Returns false and keeps the fields when the typed name or email is invalid.
+func _add_pending_collaborator() -> bool:
+	var collaborator_name: String = _collaborator_name_line_edit.text.strip_edges()
+	var collaborator_email: String = _collaborator_email_line_edit.text.strip_edges()
+	var is_name_missing: bool = collaborator_name.is_empty()
+	var is_email_missing: bool = collaborator_email.is_empty()
+	if is_name_missing and is_email_missing:
+		return true
+	if is_name_missing:
+		_collaborator_name_line_edit.grab_focus()
+		DisplayServer.dialog_show("Invalid", "Collaborator name is missing", ["OK"], Callable())
+		return false
+	if not is_email_missing and not _is_valid_email(collaborator_email):
 		_collaborator_email_line_edit.grab_focus()
 		DisplayServer.dialog_show("Invalid", "Not a valid email address", ["OK"], Callable())
-		return
+		return false
 	_collaborator_name_line_edit.text = String()
 	_collaborator_email_line_edit.text = String()
 	var formatted: String = collaborator_name
-	if not collaborator_email.is_empty():
+	if not is_email_missing:
 		formatted += " <%s>" % collaborator_email
-	
+	if _collaborator_labels.has(formatted):
+		return true
+
 	_collaborator_labels[formatted] = CollaboratorLabel.create_collaborator(collaborator_name, collaborator_email)
 	_collaborator_labels[formatted].erase_requested.connect(_on_erase_collaborator.bind(formatted))
 	_collaborators_list_container.add_child(_collaborator_labels[formatted])
 	_collaborator_name_line_edit.grab_focus.call_deferred()
 	_collaborators_changed = true
+	return true
+
+
+func _is_valid_email(in_email: String) -> bool:
+	var email_regex := RegEx.new()
+	email_regex.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
+	var whole_email_match: RegExMatch = email_regex.search(in_email)
+	return whole_email_match != null
 
 
 func _on_erase_collaborator(in_collab_name: String) -> void:
 	_collaborator_labels[in_collab_name].queue_free()
 	_collaborator_labels.erase(in_collab_name)
 	_collaborators_changed = true
+
+
+func _set_collaborator_input_enabled(in_enabled: bool) -> void:
+	_collaborator_name_line_edit.editable = in_enabled
+	_collaborator_email_line_edit.editable = in_enabled
+	_add_collaborator_button.disabled = not in_enabled
 
