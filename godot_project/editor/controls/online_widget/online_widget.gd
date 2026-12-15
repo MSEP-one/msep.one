@@ -3,9 +3,10 @@ class_name OnlineWidget extends HBoxContainer
 
 enum MenuID{
 	USER_PROFILE = 0,
-	PROJECTS = 1,
+	USER_PROJECTS = 1,
 	SIGN_OFF = 2,
 	CREDITS = 3,
+	IMPORT_PROJECTS = 4,
 }
 
 
@@ -146,8 +147,10 @@ func _on_user_menu_button_popup_id_pressed(in_id: int) -> void:
 			MolecularEditorContext.msep_online.logout()
 		MenuID.USER_PROFILE:
 			open_user_profile()
-		MenuID.PROJECTS:
+		MenuID.USER_PROJECTS:
 			_open_my_projects()
+		MenuID.IMPORT_PROJECTS:
+			_open_import_projects()
 		MenuID.CREDITS:
 			_credits_dialog.open()
 		_:
@@ -160,3 +163,8 @@ func _on_user_menu_button_popup_id_pressed(in_id: int) -> void:
 func _open_my_projects() -> void:
 	var workspace_context: WorkspaceContext = MolecularEditorContext.get_current_workspace_context()
 	WorkspaceUtils.open_my_online_projects_dialog(workspace_context)
+
+
+func _open_import_projects() -> void:
+	var workspace_context: WorkspaceContext = MolecularEditorContext.get_current_workspace_context()
+	WorkspaceUtils.open_browse_online_projects_dialog(workspace_context)

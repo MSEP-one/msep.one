@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://btx0a2jx2juc3" path="res://editor/icons/icon_msep_user_account_x16.svg" id="11_user"]
 [ext_resource type="Texture2D" uid="uid://doi5fguj073j" path="res://editor/icons/icon_Atom_x16.svg" id="12_projects"]
 [ext_resource type="Texture2D" uid="uid://drrewdy8nf4vu" path="res://editor/icons/sign_out_x64.svg" id="14_signout"]
+[ext_resource type="Texture2D" uid="uid://c1gkfabphk2cm" path="res://editor/icons/import_x28.svg" id="17_import"]
+[ext_resource type="Texture2D" uid="uid://defnxrckjf3j4" path="res://editor/icons/icon_msep_community_x16.svg" id="18_community"]
 [ext_resource type="PackedScene" uid="uid://bb44usumuhhv3" path="res://editor/controls/online_widget/device_code_dialog/device_code_dialog.tscn" id="9_dcd"]
 [ext_resource type="PackedScene" uid="uid://cxc16767wl2wd" path="res://editor/controls/online_widget/user_profile_dialog/user_profile_dialog.tscn" id="10_epd"]
 [ext_resource type="PackedScene" uid="uid://b6lxo3kfd2j1u" path="res://editor/controls/online_widget/credits_dialog/credits_dialog.tscn" id="15_cd"]
@@ -146,18 +148,21 @@ vertical_alignment = 1
 [node name="UserMenuButton" type="MenuButton" parent="SignedInContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-item_count = 4
+item_count = 5
 popup/item_0/text = "[Username]"
 popup/item_0/icon = ExtResource("11_user")
 popup/item_0/id = 0
-popup/item_1/text = "Projects"
-popup/item_1/icon = ExtResource("12_projects")
+popup/item_1/text = "My Projects"
+popup/item_1/icon = ExtResource("18_community")
 popup/item_1/id = 1
-popup/item_2/text = "Credits"
-popup/item_2/icon = ExtResource("12_projects")
-popup/item_2/id = 3
-popup/item_3/text = "Sign out"
-popup/item_3/icon = ExtResource("14_signout")
-popup/item_3/id = 2
+popup/item_2/text = "Import Projects"
+popup/item_2/icon = ExtResource("17_import")
+popup/item_2/id = 4
+popup/item_3/text = "Credits"
+popup/item_3/icon = ExtResource("12_projects")
+popup/item_3/id = 3
+popup/item_4/text = "Sign out"
+popup/item_4/icon = ExtResource("14_signout")
+popup/item_4/id = 2
 
 [connection signal="pressed" from="SignInWithCodeButton" to="." method="_on_sign_in_with_code_button_pressed"]
