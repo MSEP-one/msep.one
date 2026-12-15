@@ -144,7 +144,14 @@ func _on_user_menu_button_popup_about_to_popup() -> void:
 func _on_user_menu_button_popup_id_pressed(in_id: int) -> void:
 	match in_id:
 		MenuID.SIGN_OFF:
-			MolecularEditorContext.msep_online.logout()
+			var workspace_context: WorkspaceContext = MolecularEditorContext.get_current_workspace_context()
+			var promise: Promise = workspace_context.show_warning_dialog(
+				tr(&"Are you sure you want to log out?"),
+				tr(&"Confirm"), tr(&"Cancel")
+			)
+			await promise.wait_for_fulfill()
+			if promise.get_result():
+				MolecularEditorContext.msep_online.logout()
 		MenuID.USER_PROFILE:
 			open_user_profile()
 		MenuID.USER_PROJECTS:
