@@ -324,6 +324,18 @@ bbcode_enabled = true
 text = "[url]nanoforge[/url]"
 fit_content = true
 
+[node name="CollaboratorsTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "· Collaborators:"
+
+[node name="CollaboratorsListContainer" type="HFlowContainer" parent="HBoxContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 size_flags_vertical = 0
@@ -359,18 +371,6 @@ size_flags_horizontal = 3
 
 [node name="TagLabel" parent="HBoxContainer/VBoxContainer/GridContainer/TagsListContainer" instance_placeholder="res://editor/controls/share_project_dialog/controls/tag_label.tscn"]
 layout_mode = 2
-
-[node name="CollaboratorsTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-text = "· Collaborators:"
-
-[node name="CollaboratorsListContainer" type="HFlowContainer" parent="HBoxContainer/VBoxContainer/GridContainer"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="CreatorTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
 unique_name_in_owner = true

@@ -35,6 +35,7 @@ var _project_data: Dictionary
 var _showing_more: bool = false
 var _tag_labels: Array[TagLabel]
 var _collaborator_labels: Array[CollaboratorLabel]
+var _are_collaborators_requested: bool = false
 
 
 func set_project_data(in_data: Dictionary) -> void:
@@ -299,6 +300,10 @@ func _on_see_more_button_pressed() -> void:
 		_animation_player.play(&"see_more")
 		_animation_player.seek(0, true)
 		_animation_player.stop()
+		var is_collaborators_fetch_needed: bool = (not _are_collaborators_requested
+				and not _project_data.has("collaborators"))
+		if is_collaborators_fetch_needed:
+			_fetch_collaborators()
 		_update_collaborators_visibility()
 		_update_versions_visibility()
 	else:
@@ -308,3 +313,19 @@ func _on_see_more_button_pressed() -> void:
 	_update_people_visibility()
 	_update_version_link_visibility()
 
+
+func _fetch_collaborators() -> void:
+	_are_collaborators_requested = true
+	var project_namespace: String = _project_data.get("namespace", "")
+	var project_name: String = _project_data.get("name", "")
+	var promise: DownloadPromise = MolecularEditorContext.msep_online.get_namespace_project_collaborators(
+			project_namespace, project_name)
+	await promise.wait_for_fulfill()
+	var error: String = MsepOnline.get_response_error(promise)
+	var fetch_failed: bool = not error.is_empty()
+	if fetch_failed:
+		# Lets the next "see more" try again
+		_are_collaborators_requested = false
+		return
+	var response: MsepOnlineResponse = promise.get_result() as MsepOnlineResponse
+	_update_collaborators(response.body.get("collaborators", []))

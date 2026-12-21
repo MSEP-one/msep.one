@@ -26,6 +26,9 @@ func _on_about_to_popup() -> void:
 
 
 func _on_ok_pressed() -> void:
+	var is_pending_collaborator_valid: bool = _add_pending_collaborator()
+	if not is_pending_collaborator_valid:
+		return
 	var dialog: Variant = self
 	var ok_button: Button = get_ok_button()
 	var cancel_button: Button = dialog.get_cancel_button() as Button
