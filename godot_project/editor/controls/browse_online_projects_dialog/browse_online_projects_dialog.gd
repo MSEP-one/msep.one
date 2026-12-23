@@ -226,7 +226,7 @@ func _update_project_list(in_projects: Array, in_editable: bool = false, in_pref
 		if project_data.is_empty():
 			push_warning("Unexpected empty project data")
 			continue
-		var item: Control = project_list_item_scene.instantiate()
+		var item: ProjectListItem = project_list_item_scene.instantiate()
 		item.set_preferred_version(in_preferred_version)
 		item.set_project_data(project_data)
 		item.import_button_pressed.connect(_on_import_button_pressed)
