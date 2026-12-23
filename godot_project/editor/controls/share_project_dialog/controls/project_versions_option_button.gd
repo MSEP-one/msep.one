@@ -1,3 +1,4 @@
+class_name ProjectVersionsOptionButton
 extends OptionButton
 
 signal versions_updated()
@@ -94,9 +95,7 @@ func update_versions_list() -> void:
 
 
 func get_version_data(version_number: int) -> Dictionary:
-	var versions: Array[Dictionary] = []
-	versions.assign(_versions_data.versions)
-	for version: Dictionary in versions:
+	for version: Dictionary in _versions_data.versions:
 		if version.version_number == version_number:
 			return version
 	return {}

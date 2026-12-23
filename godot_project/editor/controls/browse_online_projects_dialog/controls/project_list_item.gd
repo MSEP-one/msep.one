@@ -1,3 +1,4 @@
+class_name ProjectListItem
 extends VBoxContainer
 
 
@@ -15,7 +16,7 @@ var _owner_label: RichTextLabel
 var _description_label: Label
 var _tags_list_container: HFlowContainer
 var _collaborators_list_container: HFlowContainer
-var _project_versions_option_button: OptionButton
+var _project_versions_option_button: ProjectVersionsOptionButton
 var _version_description_label: Label
 var _see_more_button: RichTextLabel
 var _import_button: Button
@@ -29,6 +30,8 @@ var _editors_title_label: Label
 var _editors_label: Label
 var _share_id_title_label: Label
 var _copy_share_id_button: Button
+var _actions_container: Control
+var _retracted_info_label: InfoLabel
 
 
 var _project_data: Dictionary
@@ -108,7 +111,7 @@ func _notification(what: int) -> void:
 		_description_label = %DescriptionLabel as Label
 		_tags_list_container = %TagsListContainer as HFlowContainer
 		_collaborators_list_container = %CollaboratorsListContainer as HFlowContainer
-		_project_versions_option_button = %ProjectVersionsOptionButton as OptionButton
+		_project_versions_option_button = %ProjectVersionsOptionButton as ProjectVersionsOptionButton
 		_version_description_label = %VersionDescriptionLabel as Label
 		_see_more_button = %SeeMoreButton as RichTextLabel
 		_import_button = %ImportButton as Button
@@ -122,6 +125,8 @@ func _notification(what: int) -> void:
 		_editors_label = %EditorsLabel as Label
 		_share_id_title_label = %ShareIdTitleLabel as Label
 		_copy_share_id_button = %CopyShareIdButton as Button
+		_actions_container = %ActionsContainer as Control
+		_retracted_info_label = %RetractedInfoLabel as InfoLabel
 
 
 func set_preferred_version(in_version_number: int) -> void:
@@ -236,7 +241,10 @@ func _update_versions() -> void:
 func _update_versions_visibility() -> void:
 	_update_version_link_visibility()
 	var nothing_selected: bool = _project_versions_option_button.get_selected_id() == -1
-	if _project_versions_option_button.item_count == 0 or _showing_more == false or nothing_selected:
+	if _project_versions_option_button.item_count == 0:
+		_actions_container.hide()
+		_retracted_info_label.show()
+	elif _showing_more == false or nothing_selected:
 		_project_versions_option_button.hide()
 		%ProjectVersionsTitleLabel.hide()
 		_version_description_label.hide()
@@ -251,7 +259,10 @@ func _update_versions_visibility() -> void:
 func _on_project_versions_option_button_version_changed(in_version_number: int) -> void:
 	if in_version_number != -1:
 		var data: Dictionary = _project_versions_option_button.get_version_data(in_version_number)
-		_import_button.disabled = data.get("is_retracted", false)
+		var is_retracted: bool = data.get("is_retracted", false)
+		_actions_container.visible = not is_retracted
+		_retracted_info_label.visible = is_retracted
+		_import_button.disabled = is_retracted
 		_version_description_label.text = data.get("description", "")
 	else:
 		_import_button.disabled = true
@@ -307,4 +318,3 @@ func _on_see_more_button_pressed() -> void:
 		_animation_player.stop()
 	_update_people_visibility()
 	_update_version_link_visibility()
-

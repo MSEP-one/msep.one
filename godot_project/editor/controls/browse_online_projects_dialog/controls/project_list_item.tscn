@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://b0fq8rcdj6itm"]
+[gd_scene load_steps=11 format=3 uid="uid://b0fq8rcdj6itm"]
 
 [ext_resource type="Script" uid="uid://cx17myk0nr6c3" path="res://editor/controls/browse_online_projects_dialog/controls/project_list_item.gd" id="1_kwfo3"]
 [ext_resource type="PackedScene" uid="uid://b3of0rcieov23" path="res://editor/controls/share_project_dialog/controls/project_versions_option_button.tscn" id="2_lxhj2"]
+[ext_resource type="Script" uid="uid://3hjuxktmfb16" path="res://editor/controls/general/info_label.gd" id="3_lxhj2"]
 
 [sub_resource type="Gradient" id="Gradient_nouv2"]
 
@@ -393,8 +394,8 @@ text = "· Editors:"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-autowrap_mode = 3
 size_flags_horizontal = 3
+autowrap_mode = 3
 
 [node name="ProjectVersionsTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
 unique_name_in_owner = true
@@ -431,7 +432,6 @@ text = "· Revision:"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-text = ""
 
 [node name="SeeMoreButton" type="RichTextLabel" parent="HBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -440,7 +440,20 @@ bbcode_enabled = true
 text = "	[url]see more[/url]"
 fit_content = true
 
+[node name="RetractedInfoLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+bbcode_enabled = true
+text = "[center][shake start=4 length=14 freq=0.5 sat=0.8 val=0.8 connected=1]ℹ[/shake] This version has been retracted[/center]"
+fit_content = true
+script = ExtResource("3_lxhj2")
+message = &"This version has been retracted"
+metadata/_custom_type_script = "uid://3hjuxktmfb16"
+
 [node name="ActionsContainer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
