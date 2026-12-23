@@ -78,6 +78,17 @@ func login(in_use_device_code: bool = false) -> void:
 
 
 func logout() -> void:
+	var workspace_context: WorkspaceContext = MolecularEditorContext.get_current_workspace_context()
+	var promise: Promise = workspace_context.show_warning_dialog(
+		tr(&"Are you sure you want to log out?"),
+		tr(&"Confirm"), tr(&"Cancel")
+	)
+	await promise.wait_for_fulfill()
+	if promise.get_result():
+		_msep_online_authenticator.logout()
+
+
+func logout_no_confirmation() -> void:
 	_msep_online_authenticator.logout()
 
 
