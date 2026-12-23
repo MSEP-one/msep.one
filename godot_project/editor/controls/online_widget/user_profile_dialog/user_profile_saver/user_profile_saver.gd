@@ -63,5 +63,5 @@ func delete_account(in_confirmation: String, in_reason: String) -> String:
 	var rejected: bool = not error.is_empty()
 	if rejected:
 		return error
-	msep_online.logout()
+	msep_online.logout_no_confirmation()
 	return ""
