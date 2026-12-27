@@ -6,6 +6,7 @@ class_name ProvenanceRecord extends Resource
 @export_storage var project_namespace: String = ""
 @export_storage var creator: String = ""
 @export_storage var organization: String = ""
+@export_storage var collaborators: PackedStringArray = []
 @export_storage var description: String = ""
 @export_storage var keywords: PackedStringArray = []
 @export_storage var upload_date: String = ""

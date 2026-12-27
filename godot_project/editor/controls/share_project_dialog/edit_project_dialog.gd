@@ -53,9 +53,10 @@ func set_project_data(in_data: Dictionary, tags_promise: Promise, collabs_promis
 
 
 func _update_tags(in_promise: Promise) -> void:
+	_set_tag_input_enabled(false)
 	await in_promise.wait_for_fulfill()
 	if in_promise.has_error():
-		# Failed to fetch tags. What should the system do in this case?
+		# Editing stays disabled: saving a list built without the server's one would replace it
 		return
 	for child: Node in _tags_list_container.get_children():
 		if child is TagLabel:
@@ -63,8 +64,6 @@ func _update_tags(in_promise: Promise) -> void:
 	_tag_labels = {}
 	var data: Dictionary = in_promise.get_result().body
 	assert(data.has("tags"))
-	if data.tags.is_empty():
-		return
 	for tag: String in data.tags:
 		const SHOULD_SHOW_ERASE_BUTTON = true
 		var tag_label := TagLabel.create_tag(tag, SHOULD_SHOW_ERASE_BUTTON)
@@ -72,12 +71,14 @@ func _update_tags(in_promise: Promise) -> void:
 		_tags_list_container.add_child(tag_label)
 		_tag_labels[tag].erase_requested.connect(_on_erase_tag.bind(tag))
 	_tags_changed = false
+	_set_tag_input_enabled(true)
 
 
 func _update_collaborators(in_promise: Promise) -> void:
+	_set_collaborator_input_enabled(false)
 	await in_promise.wait_for_fulfill()
 	if in_promise.has_error():
-		# Failed to fetch collaborators. What should the system do in this case?
+		# Editing stays disabled: saving a list built without the server's one would replace it
 		return
 	for child: Node in _collaborators_list_container.get_children():
 		if child is CollaboratorLabel:
@@ -85,8 +86,6 @@ func _update_collaborators(in_promise: Promise) -> void:
 	_collaborator_labels = {}
 	var data: Dictionary = in_promise.get_result().body
 	assert(data.has("collaborators"))
-	if data.collaborators.is_empty():
-		return
 	for collaborator: Dictionary in data.collaborators:
 		const SHOULD_SHOW_ERASE_BUTTON = true
 		var collaborator_label := CollaboratorLabel.create_collaborator(
@@ -99,6 +98,7 @@ func _update_collaborators(in_promise: Promise) -> void:
 		_collaborators_list_container.add_child(collaborator_label)
 		_collaborator_labels[formatted].erase_requested.connect(_on_erase_collaborator.bind(formatted))
 	_collaborators_changed = false
+	_set_collaborator_input_enabled(true)
 
 
 # OVERRIDE
@@ -239,6 +239,9 @@ func _on_confirm_retract_dialog_closed(in_confirmed: bool) -> void:
 
 
 func _on_ok_pressed() -> void:
+	var is_pending_collaborator_valid: bool = _add_pending_collaborator()
+	if not is_pending_collaborator_valid:
+		return
 	var dialog: Variant = self
 	var ok_button: Button = get_ok_button()
 	var cancel_button: Button = dialog.get_cancel_button() as Button
