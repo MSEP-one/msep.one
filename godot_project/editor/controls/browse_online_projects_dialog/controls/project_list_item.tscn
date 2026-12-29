@@ -334,6 +334,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "[description]"
+autowrap_mode = 2
 
 [node name="DownloadsTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
 unique_name_in_owner = true
@@ -393,8 +394,8 @@ text = "· Editors:"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-autowrap_mode = 3
 size_flags_horizontal = 3
+autowrap_mode = 3
 
 [node name="ProjectVersionsTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/GridContainer"]
 unique_name_in_owner = true
@@ -431,7 +432,6 @@ text = "· Revision:"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-text = ""
 
 [node name="SeeMoreButton" type="RichTextLabel" parent="HBoxContainer/VBoxContainer"]
 unique_name_in_owner = true

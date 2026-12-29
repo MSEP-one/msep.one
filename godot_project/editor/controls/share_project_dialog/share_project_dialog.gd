@@ -84,6 +84,7 @@ func _on_project_selected(project_data_or_empty: Dictionary) -> void:
 	for control in _loading_controls:
 		control.hide()
 	_edit_project_button.disabled = false
+	_project_label.text = project_data_or_empty.name
 	_description_label.show()
 	_description_label.text = project_data_or_empty.description
 	_update_tags(project_data_or_empty)

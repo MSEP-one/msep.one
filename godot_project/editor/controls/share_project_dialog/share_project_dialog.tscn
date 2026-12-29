@@ -9,7 +9,7 @@
 [node name="ShareProjectDialog" type="ConfirmationDialog"]
 title = "Share in MSEP Comunity"
 position = Vector2i(0, 36)
-size = Vector2i(600, 1000)
+size = Vector2i(623, 750)
 visible = true
 ok_button_text = "Save changes and Share"
 dialog_hide_on_ok = false
@@ -19,8 +19,8 @@ script = ExtResource("1_h8ey0")
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
 offset_left = 10.0
 offset_top = 10.0
-offset_right = 590.0
-offset_bottom = 953.0
+offset_right = 613.0
+offset_bottom = 703.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 follow_focus = true
@@ -86,6 +86,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TooltipLabel"
 text = "description here"
+autowrap_mode = 2
 
 [node name="TagsMainContainer" type="VBoxContainer" parent="ScrollContainer/VBoxContainer2/PanelContainer3/VBoxContainer"]
 unique_name_in_owner = true

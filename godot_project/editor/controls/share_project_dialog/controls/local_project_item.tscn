@@ -49,5 +49,7 @@ text = "Project name"
 [node name="DescriptionLabel" type="Label" parent="MarginContainer/LocalProjectItem/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
 text = "Project description"
 autowrap_mode = 2
+text_overrun_behavior = 3

@@ -19,7 +19,7 @@ func open() -> void:
 
 
 func _on_project_selected(project: Dictionary) -> void:
-	_share_project_dialog.hide()
+	_select_project_dialog.hide()
 	_share_project_dialog.open_project(project)
 
 
