@@ -39,7 +39,6 @@ func _notification(what: int) -> void:
 		_confirm_retract_dialog.hide()
 
 
-
 func set_project_data(in_data: Dictionary, tags_promise: Promise, collabs_promise: Promise) -> void:
 	assert(not in_data.is_empty())
 	_project_data = in_data

@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://caxh5gc75c0ym"]
+
+[ext_resource type="Script" uid="uid://b065vnte27xnl" path="res://editor/controls/share_project_dialog/share_project.gd" id="1_ulyb6"]
+[ext_resource type="PackedScene" uid="uid://ccg8on27b545r" path="res://editor/controls/share_project_dialog/share_project_dialog.tscn" id="2_0g5ru"]
+[ext_resource type="PackedScene" uid="uid://6ygcs31flblm" path="res://editor/controls/share_project_dialog/select_project_dialog.tscn" id="4_dd22y"]
+
+[node name="ShareProject" type="Node"]
+script = ExtResource("1_ulyb6")
+
+[node name="ShareProjectDialog" parent="." instance=ExtResource("2_0g5ru")]
+visible = false
+
+[node name="SelectProjectDialog" parent="." instance=ExtResource("4_dd22y")]

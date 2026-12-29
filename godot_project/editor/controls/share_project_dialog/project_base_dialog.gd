@@ -24,8 +24,6 @@ var _tags_changed: bool = false
 var _collaborators_changed: bool = false
 
 
-
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_SCENE_INSTANTIATED:
 		_owner_option_button = %OwnerOptionButton as OptionButton
@@ -123,4 +121,3 @@ func _on_erase_collaborator(in_collab_name: String) -> void:
 	_collaborator_labels[in_collab_name].queue_free()
 	_collaborator_labels.erase(in_collab_name)
 	_collaborators_changed = true
-

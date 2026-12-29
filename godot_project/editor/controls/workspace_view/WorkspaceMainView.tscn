@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dxpjkn3lni0jn" path="res://editor/controls/quick_search_dialog/quick_search_dialog.tscn" id="9_u2qg1"]
 [ext_resource type="PackedScene" uid="uid://blxop3sf64kc3" path="res://editor/controls/screen_capture_dialog/screen_capture_dialog.tscn" id="11_gkd3d"]
 [ext_resource type="PackedScene" uid="uid://dmiufmrvro7me" path="res://editor/controls/screen_capture_dialog/record_simulation_video_dialog.tscn" id="13_i5wbk"]
-[ext_resource type="PackedScene" uid="uid://ccg8on27b545r" path="res://editor/controls/share_project_dialog/share_project_dialog.tscn" id="15_y2kpq"]
+[ext_resource type="PackedScene" uid="uid://caxh5gc75c0ym" path="res://editor/controls/share_project_dialog/share_project.tscn" id="15_hfo05"]
 [ext_resource type="PackedScene" uid="uid://7djgql1k8ot7" path="res://editor/controls/browse_online_projects_dialog/browse_online_projects_dialog.tscn" id="16_hfo05"]
 [ext_resource type="PackedScene" uid="uid://chpep07gpvb5s" path="res://editor/controls/online_widget/online_widget.tscn" id="18_y2kpq"]
 
@@ -167,8 +167,7 @@ visible = false
 [node name="QuickSearchDialog" parent="." instance=ExtResource("9_u2qg1")]
 visible = false
 
-[node name="ShareProjectDialog" parent="." instance=ExtResource("15_y2kpq")]
-visible = false
+[node name="ShareProject" parent="." instance=ExtResource("15_hfo05")]
 
 [node name="BrowseOnlineProjectsDialog" parent="." instance=ExtResource("16_hfo05")]
 visible = false

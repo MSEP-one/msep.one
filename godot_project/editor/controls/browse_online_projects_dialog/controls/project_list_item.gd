@@ -307,4 +307,3 @@ func _on_see_more_button_pressed() -> void:
 		_animation_player.stop()
 	_update_people_visibility()
 	_update_version_link_visibility()
-

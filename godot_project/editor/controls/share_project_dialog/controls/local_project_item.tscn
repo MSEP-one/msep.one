@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://yitoruyekpg7"]
+
+[ext_resource type="Script" uid="uid://ck0s6xarpy47u" path="res://editor/controls/share_project_dialog/controls/local_project_item.gd" id="1_d1bh1"]
+[ext_resource type="Texture2D" uid="uid://dxwe1l16msnkc" path="res://icon.png" id="1_fol7a"]
+
+[node name="LocalProjectItem" type="Button"]
+custom_minimum_size = Vector2(180, 80)
+offset_right = 359.0
+offset_bottom = 146.0
+theme_type_variation = &"FragmentButton"
+script = ExtResource("1_d1bh1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"DockerMargin"
+
+[node name="LocalProjectItem" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ThumbnailRect" type="TextureRect" parent="MarginContainer/LocalProjectItem"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_fol7a")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/LocalProjectItem"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LocalProjectItem"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/LocalProjectItem/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Project name"
+
+[node name="DescriptionLabel" type="Label" parent="MarginContainer/LocalProjectItem/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Project description"
+autowrap_mode = 2

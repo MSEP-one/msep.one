@@ -1339,7 +1339,7 @@ static func _open_quick_search_dialog(in_workspace_context: WorkspaceContext) ->
 static func _open_share_project_dialog(in_workspace_context: WorkspaceContext) -> void:
 	assert(in_workspace_context)
 	var workspace_main_view: WorkspaceMainView = in_workspace_context.workspace_main_view
-	workspace_main_view.share_project_dialog.popup_centered_clamped(Vector2i(700, 900), 0.9)
+	workspace_main_view.share_project.open()
 
 
 static func _share_project(in_workspace_context: WorkspaceContext) -> void:

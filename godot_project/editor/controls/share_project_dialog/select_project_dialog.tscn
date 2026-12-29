@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3 uid="uid://6ygcs31flblm"]
+
+[ext_resource type="Script" uid="uid://c0gsugyufhfk5" path="res://editor/controls/share_project_dialog/select_project_dialog.gd" id="1_m5gqb"]
+[ext_resource type="PackedScene" uid="uid://yitoruyekpg7" path="res://editor/controls/share_project_dialog/controls/local_project_item.tscn" id="2_cxnht"]
+[ext_resource type="PackedScene" uid="uid://b2b25o2443x3b" path="res://editor/controls/general/info_label.tscn" id="3_3w226"]
+[ext_resource type="Texture2D" uid="uid://b3evysnnkpeiw" path="res://editor/icons/icon_plus_x64.svg" id="3_l7m85"]
+[ext_resource type="PackedScene" uid="uid://b1kit4646fm5f" path="res://editor/controls/share_project_dialog/create_project_dialog.tscn" id="4_l7m85"]
+
+[node name="SelectProjectDialog" type="AcceptDialog"]
+title = "Share project as"
+size = Vector2i(500, 500)
+visible = true
+ok_button_text = "Back"
+script = ExtResource("1_m5gqb")
+metadata/_custom_type_script = "uid://bedfpdhraymiu"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 490.0
+offset_bottom = 453.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"VBoxContainerLarge"
+
+[node name="CreateButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"CrystalButton"
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 18
+text = "Create new project"
+icon = ExtResource("3_l7m85")
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LoadingLabel" parent="MarginContainer/ScrollContainer/VBoxContainer" instance=ExtResource("3_3w226")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[center][pulse start=4 length=14 freq=0.5 sat=0.8 val=0.8 connected=1]ℹ Loading projects[/pulse][/center]"
+message = &"Loading projects"
+effect = "pulse"
+effect_affects_message = true
+
+[node name="ErrorLabel" parent="MarginContainer/ScrollContainer/VBoxContainer" instance=ExtResource("3_3w226")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[center][shake start=4 length=14 freq=0.5 sat=0.8 val=0.8 connected=1]ℹ[/shake] Failed to fetch projects[/center]"
+message = &"Failed to fetch projects"
+
+[node name="NoProjectsLabel" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "You have not shared anything yet. 
+
+Click the \"Create new project\" button to share the current workspace as an online project."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProjectsContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DummyItem" parent="MarginContainer/ScrollContainer/VBoxContainer/ProjectsContainer" instance=ExtResource("2_cxnht")]
+layout_mode = 2
+
+[node name="DummyItem2" parent="MarginContainer/ScrollContainer/VBoxContainer/ProjectsContainer" instance=ExtResource("2_cxnht")]
+layout_mode = 2
+
+[node name="CreateProjectDialog" parent="." instance=ExtResource("4_l7m85")]
+size = Vector2i(898, 472)
+visible = false

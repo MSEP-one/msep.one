@@ -7,6 +7,7 @@ enum MenuID{
 	SIGN_OFF = 2,
 	CREDITS = 3,
 	IMPORT_PROJECTS = 4,
+	SHARE_PROJECT = 5,
 }
 
 
@@ -158,6 +159,8 @@ func _on_user_menu_button_popup_id_pressed(in_id: int) -> void:
 			_open_my_projects()
 		MenuID.IMPORT_PROJECTS:
 			_open_import_projects()
+		MenuID.SHARE_PROJECT:
+			_share_project()
 		MenuID.CREDITS:
 			_credits_dialog.open()
 		_:
@@ -175,3 +178,8 @@ func _open_my_projects() -> void:
 func _open_import_projects() -> void:
 	var workspace_context: WorkspaceContext = MolecularEditorContext.get_current_workspace_context()
 	WorkspaceUtils.open_browse_online_projects_dialog(workspace_context)
+
+
+func _share_project() -> void:
+	var workspace_context: WorkspaceContext = MolecularEditorContext.get_current_workspace_context()
+	WorkspaceUtils.share_project(workspace_context)
